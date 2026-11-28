@@ -1,0 +1,120 @@
+# To run manually:
+# Go to your repository -> Actions -> Playwright Tests -> Run workflow -> choose your parameters -> Run.
+
+name: 🎭 Playwright Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      test_suite:
+        description: "Select test suite"
+        type: choice
+        options:
+          - test:master
+          - test:sanity
+          - test:regression
+          - test:e2e
+          - test:api
+          - test:web
+          - test:datadriven
+        default: "test:web"
+        required: true
+      browser:
+        description: "Select browser"
+        type: choice
+        options:
+          - chromium
+          - firefox
+          - webkit
+        default: "chromium"
+        required: true
+      mode:
+        description: "Run mode"
+        type: choice
+        options:
+          - headless
+          - headed
+        default: "headless"
+        required: true
+
+jobs:
+  test:
+    name: Run Playwright Tests
+    timeout-minutes: 60
+    runs-on: windows-latest
+
+    steps:
+      - name: 📥 Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: 📦 Install Dependencies
+        run: npm ci
+
+      - name: 🎭 Install Playwright Browsers
+        run: npx playwright install --with-deps
+
+      - name: ⚙ Create .env File
+        shell: pwsh
+        run: |
+          if (Test-Path ".env.example") {
+            Copy-Item ".env.example" ".env" -Force
+          } else {
+            Write-Error ".env.example was not found. Add a safe template containing the required variable names (without real secrets)."
+          }
+
+      - name: 🧪 Run Playwright Tests
+        shell: pwsh
+        run: |
+          $suite = "${{ inputs.test_suite || 'test:web' }}"
+          $browser = "${{ inputs.browser || 'chromium' }}"
+          $mode = "${{ inputs.mode || 'headless' }}"
+
+          $tag = $suite -replace '^test:', ''
+          $modeArgs = @()
+          if ($mode -eq 'headed') {
+            $modeArgs += '--headed'
+          }
+
+          npx playwright test --grep "@$tag" "--project=$browser" --reporter=dot --output=test-results @modeArgs
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+        env:
+          CI: "1"
+
+      - name: 📊 Upload Playwright HTML Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 30
+          if-no-files-found: ignore
+
+      - name: 📋 Upload Custom Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: custom-report
+          path: custom-report/
+          retention-days: 30
+          if-no-files-found: ignore
+
+      - name: 📈 Upload Allure Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results
+          path: allure-results/
+          retention-days: 30
+          if-no-files-found: ignore
