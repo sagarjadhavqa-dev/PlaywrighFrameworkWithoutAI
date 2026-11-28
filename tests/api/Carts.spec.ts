@@ -123,7 +123,20 @@ test('@api Get Single Cart-Schema Testing',async({request})=>{
 
 
 
+test('@api Check FakeStoreAPI connectivity', async ({ request }) => {
 
+    const response = await request.get(
+        'https://fakestoreapi.com/carts/1',
+        { timeout: 30000 }
+    );
+
+    console.log('Status:', response.status());
+    console.log('Status Text:', response.statusText());
+    console.log('Content Type:', response.headers()['content-type']);
+
+    console.log('Response:', (await response.text()).substring(0, 500));
+
+});
 
 
 

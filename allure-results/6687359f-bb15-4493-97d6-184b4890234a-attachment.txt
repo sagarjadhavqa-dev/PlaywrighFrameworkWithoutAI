@@ -1,0 +1,11 @@
+{
+  "id": 11,
+  "userId": 1,
+  "date": "2026-06-05",
+  "products": [
+    {
+      "productId": 480,
+      "quantity": 305
+    }
+  ]
+}

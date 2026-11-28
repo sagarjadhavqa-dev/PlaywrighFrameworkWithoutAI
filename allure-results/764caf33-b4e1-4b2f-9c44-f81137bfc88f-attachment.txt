@@ -1,0 +1,20 @@
+{
+  "email": "Jessica.Runolfsdottir@hotmail.com",
+  "username": "Updated Mylene_Gorczany",
+  "password": "3cfo6jIIn3",
+  "name": {
+    "firstname": "Jayda",
+    "lastname": "Lowe"
+  },
+  "address": {
+    "city": "Kundeport",
+    "street": "Paris Grove",
+    "number": 485,
+    "zipcode": "77999",
+    "geolocation": {
+      "lat": "-48.4535",
+      "long": "-177.397"
+    }
+  },
+  "phone": "8988158744"
+}
