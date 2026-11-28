@@ -1,3 +1,4 @@
+
 # To run manually:
 # Go to your repository -> Actions -> Playwright Tests -> Run workflow -> choose your parameters -> Run.
 
@@ -6,8 +7,10 @@ name: 🎭 Playwright Tests
 on:
   push:
     branches: [master]
+
   pull_request:
     branches: [master]
+
   workflow_dispatch:
     inputs:
       test_suite:
@@ -21,8 +24,10 @@ on:
           - test:api
           - test:web
           - test:datadriven
+          - test:database
         default: "test:web"
         required: true
+
       browser:
         description: "Select browser"
         type: choice
@@ -32,6 +37,7 @@ on:
           - webkit
         default: "chromium"
         required: true
+
       mode:
         description: "Run mode"
         type: choice
@@ -81,11 +87,13 @@ jobs:
 
           $tag = $suite -replace '^test:', ''
           $modeArgs = @()
+
           if ($mode -eq 'headed') {
             $modeArgs += '--headed'
           }
 
-          npx playwright test --grep "@$tag" "--project=$browser" --reporter=dot --output=test-results @modeArgs
+          npx playwright test --grep "@$tag" "--project=$browser" --output=test-results @modeArgs
+
           if ($LASTEXITCODE -ne 0) {
             exit $LASTEXITCODE
           }
@@ -96,10 +104,10 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report
-          path: playwright-report/
+          name: playwright-html-report
+          path: reports/
           retention-days: 30
-          if-no-files-found: ignore
+          if-no-files-found: warn
 
       - name: 📋 Upload Custom Report
         if: always()
@@ -110,11 +118,40 @@ jobs:
           retention-days: 30
           if-no-files-found: ignore
 
-      - name: 📈 Upload Allure Results
+      - name: 📦 Upload Allure Results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: allure-results
           path: allure-results/
           retention-days: 30
-          if-no-files-found: ignore
+          if-no-files-found: warn
+
+      - name: 📈 Generate Allure HTML Report
+        if: always()
+        shell: pwsh
+        run: |
+          if (Test-Path "allure-results") {
+            $files = Get-ChildItem "allure-results" -File -Recurse
+
+            if ($files.Count -gt 0) {
+              npx allure generate allure-results --clean -o allure-report
+
+              if ($LASTEXITCODE -ne 0) {
+                exit $LASTEXITCODE
+              }
+            } else {
+              Write-Host "No Allure result files found. Skipping report generation."
+            }
+          } else {
+            Write-Host "Allure results folder not found. Skipping report generation."
+          }
+
+      - name: 📤 Upload Allure HTML Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-html-report
+          path: allure-report/
+          retention-days: 30
+          if-no-files-found: warn

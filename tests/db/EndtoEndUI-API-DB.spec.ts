@@ -25,7 +25,7 @@ dotenv.config();
 
  }   
 
-test('@web End to End UI-API-DB Testing',async({page,homepage,registrationpage,myaccountpage,logoutpage,admincustomerlistpage,admindashboardpage,adminloginpage})=>{
+test('@database End to End UI-API-DB Testing',async({page,homepage,registrationpage,myaccountpage,logoutpage,admincustomerlistpage,admindashboardpage,adminloginpage})=>{
 
     await page.goto(`${process.env.WEB_APP_URL}`);
     await expect(page).toHaveURL(`${process.env.WEB_APP_URL}`);

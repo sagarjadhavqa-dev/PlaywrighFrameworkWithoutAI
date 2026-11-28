@@ -25,7 +25,7 @@ const logindata=DataProvider.readJson(filepath);
 
 for(let [index,data] of logindata.entries())
 {
-   test(`@web Login with ${data.testName}-${index+1}`,async({page,homepage,loginpage,myaccountpage})=>{
+   test(`@database Login with ${data.testName}-${index+1}`,async({page,homepage,loginpage,myaccountpage})=>{
 
     const logovisibilitystatus=await homepage.checkIfOpenCartLogoIsPresent();
     expect(logovisibilitystatus).toBeTruthy();
