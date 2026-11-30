@@ -1,0 +1,20 @@
+{
+  "email": "Helmer.Grimes@gmail.com",
+  "username": "Updated Bernadette.Paucek",
+  "password": "ikJnvlbosy",
+  "name": {
+    "firstname": "Cleo",
+    "lastname": "Schaefer"
+  },
+  "address": {
+    "city": "Fort Mercedes",
+    "street": "Aileen Hollow",
+    "number": 517,
+    "zipcode": "15128-8233",
+    "geolocation": {
+      "lat": "69.6771",
+      "long": "56.1081"
+    }
+  },
+  "phone": "8363272512"
+}

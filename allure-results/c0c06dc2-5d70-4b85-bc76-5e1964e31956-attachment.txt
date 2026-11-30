@@ -1,8 +1,0 @@
-{
-  id: 21,
-  title: 'Updated Ergonomic Silk Fish',
-  price: '118.69',
-  description: 'Experience the violet brilliance of our Bike, perfect for sniveling environments',
-  image: 'https://picsum.photos/seed/LhNHhfrJ/421/2090',
-  category: 'electronic'
-}

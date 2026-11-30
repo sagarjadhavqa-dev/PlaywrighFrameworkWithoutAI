@@ -1,0 +1,43 @@
+
+# =============================================================================
+# Docker Compose — Playwright Automation Framework
+# =============================================================================
+
+services: 
+  playwright-tests:
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: playwright-opencart
+
+    container_name: playwright-opencart-tests
+
+    working_dir: /app
+
+    env_file:
+      - .env
+
+    environment:
+      CI: "1"
+
+    volumes:
+      # Mount project source code
+      - .:/app
+
+      # Preserve Linux node_modules
+      - /app/node_modules
+
+      # Persist test reports and artifacts
+      - ./reports:/app/reports
+      - ./allure-results:/app/allure-results
+      - ./allure-report:/app/allure-report
+      - ./custom-report:/app/custom-report
+      - ./test-results:/app/test-results
+
+    # Default test suite
+    command: ["all"]
+
+    stdin_open: true
+    tty: true

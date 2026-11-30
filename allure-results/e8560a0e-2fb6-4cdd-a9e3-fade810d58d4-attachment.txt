@@ -1,0 +1,20 @@
+{
+  "email": "Ken_Lakin7@gmail.com",
+  "username": "Updated Flora7",
+  "password": "QPyGt3vLiK",
+  "name": {
+    "firstname": "Leo",
+    "lastname": "Roberts"
+  },
+  "address": {
+    "city": "East Madisynfield",
+    "street": "Windsor Close",
+    "number": 869,
+    "zipcode": "44205",
+    "geolocation": {
+      "lat": "-44.3586",
+      "long": "-170.4239"
+    }
+  },
+  "phone": "6766343919"
+}

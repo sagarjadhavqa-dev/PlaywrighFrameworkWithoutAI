@@ -1,8 +1,0 @@
-{
-  id: 21,
-  title: 'Generic Concrete Pants',
-  price: '371.99',
-  description: 'Innovative Cheese featuring frightened technology and Concrete construction',
-  image: 'https://picsum.photos/seed/shkscNlNt/1133/1234',
-  category: 'electronic'
-}

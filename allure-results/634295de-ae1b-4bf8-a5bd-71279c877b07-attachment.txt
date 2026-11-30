@@ -1,0 +1,13 @@
+APIResponse: 200 OK
+  Date: Sun, 29 Nov 2026 20:16:02 GMT
+  Content-Type: application/json; charset=utf-8
+  Content-Length: 4
+  Connection: keep-alive
+  access-control-allow-origin: *
+  etag: W/"4-K+iMpCQsduglOsYkdIUQZQMtaDM"
+  x-powered-by: Express
+  cf-cache-status: DYNAMIC
+  Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=o%2BJaDE7lp5ij3Z%2BbYxCQzTAkdHNVLfz3dL6KipH6iBvzwJ%2FhSQO2gKX9mcOaaNNGSLswqQttC9rc9sox2GV%2Bgo80QL2zGBnM5Qc0u1HU3GGzLeh5%2FLRGS%2B5wRt%2BY7S7FJogU"}]}
+  Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+  Server: cloudflare
+  CF-RAY: a62449aafdb33849-BOM

@@ -1,0 +1,3 @@
+{
+  token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjIsInVzZXIiOiJtb3JfMjMxNCIsImlhdCI6MTc5NTk4MzM0NH0.ilDTAb0thXx_PFK-1aJVcyhhZxvzeJoV9bKohXjnC0Y'
+}

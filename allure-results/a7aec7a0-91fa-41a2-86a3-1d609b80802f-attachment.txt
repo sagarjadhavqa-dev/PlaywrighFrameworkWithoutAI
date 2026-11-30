@@ -1,0 +1,8 @@
+{
+  id: 21,
+  title: 'Frozen Metal Keyboard',
+  price: '26.69',
+  description: 'Discover the moral new Chips with an exciting mix of Plastic ingredients',
+  image: 'https://picsum.photos/seed/7MMGA/1039/1892',
+  category: 'electronic'
+}

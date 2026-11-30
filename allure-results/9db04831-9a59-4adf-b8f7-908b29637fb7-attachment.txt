@@ -1,0 +1,8 @@
+{
+  id: 21,
+  title: 'Updated Electronic Bronze Hat',
+  price: '373.01',
+  description: 'New mint green Salad with ergonomic design for narrow comfort',
+  image: 'https://picsum.photos/seed/p5aG9zZa7/1883/2804',
+  category: 'electronic'
+}

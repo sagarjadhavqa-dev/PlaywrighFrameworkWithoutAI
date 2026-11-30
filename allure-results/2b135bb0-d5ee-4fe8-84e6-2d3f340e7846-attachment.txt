@@ -1,0 +1,8 @@
+{
+  id: 21,
+  title: 'Fresh Steel Fish',
+  price: '333.99',
+  description: 'Professional-grade Shoes perfect for lumbering training and recreational use',
+  image: 'https://picsum.photos/seed/I5Beo/872/1064',
+  category: 'electronic'
+}

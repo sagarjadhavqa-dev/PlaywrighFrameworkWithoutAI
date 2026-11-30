@@ -1,0 +1,8 @@
+{
+  id: 21,
+  title: 'Updated Fresh Metal Mouse',
+  price: '221.60',
+  description: 'New orange Bacon with ergonomic design for empty comfort',
+  image: 'https://picsum.photos/seed/hwyHwnA/3116/2015',
+  category: 'electronic'
+}
